@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compression Ring Section Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Compression Ring Section Properties</h1>
+            <p>Based on Compression calculations</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Design Parameters</h2>
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label for="w">Width (w) [mm]</label>
+                        <input type="number" id="w" value="970" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="t">Thickness (t) [mm]</label>
+                        <input type="number" id="t" value="34" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="theta">Angle (θ) [deg]</label>
+                        <input type="number" id="theta" value="35" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="L">Length (L) [mm]</label>
+                        <input type="number" id="L" value="300" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="wc">Width Course (wc) [mm]</label>
+                        <input type="number" id="wc" value="620" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="tc">Thickness Course (tc) [mm]</label>
+                        <input type="number" id="tc" value="34" step="1">
+                    </div>
+                </div>
+                <button id="calc-btn">Recalculate Geometry</button>
+            </section>
+
+            <section class="results-section">
+                <h2>Section Properties</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Area (A)</h3>
+                        <p id="res-area">0 mm²</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Centroid X (xc)</h3>
+                        <p id="res-xc">0 mm</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Centroid Y (yc)</h3>
+                        <p id="res-yc">0 mm</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Validation Check</h3>
+                        <p id="res-check">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="visualization-section">
+                <h2>Cross-Section Visualization</h2>
+                <canvas id="shapeCanvas" width="600" height="400"></canvas>
+                <div class="canvas-controls">
+                    <button id="zoom-in">Zoom In</button>
+                    <button id="zoom-out">Zoom Out</button>
+                    <button id="reset-view">Reset View</button>
+                </div>
+            </section>
+            
+            <section class="data-section">
+                <h2>Vertex Coordinates (Matrix M)</h2>
+                <div class="table-wrapper">
+                    <table id="vertex-table">
+                        <thead>
+                            <tr>
+                                <th>Vertex</th>
+                                <th>X (mm)</th>
+                                <th>Y (mm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Engineering Calculation Tool © 2023</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
